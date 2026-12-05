@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Prompt optimizer",
+    "description": "Adds an optimize button under the composer that rewrites the draft prompt with the current session as context, and keeps a restore action while the rewrite is untouched.",
+    "detail": "docs/DETAIL.md"
+  }
+}
