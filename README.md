@@ -6,9 +6,9 @@
 
 - 无构建步骤、无安装脚本、无原生依赖、不依赖任何本地路径：把目录（或 `npm pack` 的 tgz）拷到装有 DSH 的机器即可。
 - **DSH Web** 与 **DSH Desktop** 用同一份文件，所用的扩展点与载体无关。
-- 要求 DSH **>= 0.2.2-rc.5**（`engines.dsh`；registry 安装时由插件管理器校验，CLI 安装 `desktop` profile 会被直接拒绝）。
+- 要求 DSH **>= 0.2.1-rc.4**（`engines.dsh`；已在 0.2.1-rc.4 与 0.2.2-rc.5 上实测）。更低版本可用精确版本豁免：`dsh plugin --profile web allow-version dsh-prompt-optimize@1.0.1 --dsh-version <你的版本> --accept-risk`。
 
-一条命令从 GitHub 安装（需要 DSH `>= 0.2.2-rc.5`、`git` 与网络）：
+一条命令从 GitHub 安装（需要 DSH `>= 0.2.1-rc.4`、`git` 与网络）：
 
 ```bash
 dsh plugin --profile web add github:aiultrayang/dsh-prompt-optimize
@@ -45,7 +45,7 @@ dsh plugin --profile web add github:aiultrayang/dsh-prompt-optimize
 | `ctx.locale.register(ns, { zh, en })` | 界面文案（其他语言回落到英文） |
 | 裸 `fetch('/api/dsh-prompt-optimize/…')` | Web 端同源调用；桌面端由 shell 的 IPC fetch 桥转发同一 `/api` 路径 |
 
-版本说明：插件依赖 Connection 的 exact Fetch 注册表、带 `useInput`/`inputActions` 标准 props 的 `conversation.input.right` slot、以及 `GenerateOptions.system`。三者在 **0.2.2-rc.5** 均存在，本版本即在其中验证；`engines.dsh` 用于提示 registry 安装器目标宿主版本。
+版本说明：插件依赖 Connection 的 exact Fetch 注册表、带 `useInput`/`inputActions` 标准 props 的 `conversation.input.right` slot、以及 `GenerateOptions.system`。三者在 **0.2.1-rc.4 与 0.2.2-rc.5** 均存在并已实测；`engines.dsh` 用于提示 registry 安装器目标宿主版本。
 
 ## 网页端与桌面端
 
@@ -77,7 +77,7 @@ dsh plugin --profile web add github:aiultrayang/dsh-prompt-optimize
 
 ## 已知限制
 
-- 会话上下文通过 `session.snapshotEvents()` 读取，DSH 已将其标记为“新代码不应使用”。0.2.2-rc.5 上可用；未来若移除，将迁移到 `ctx.sessionProjections`。
+- 会话上下文通过 `session.snapshotEvents()` 读取，DSH 已将其标记为“新代码不应使用”。0.2.1-rc.4 与 0.2.2-rc.5 上可用；未来若移除，将迁移到 `ctx.sessionProjections`。
 - 每个 Host 只有一个 owner principal，没有按会话的访问控制可施加。
 - 上下文只读文本块，不读图片、工具调用参数与思考内容。
 - 改写结果只在输入框仍等于发起请求时的文本时回填；请求期间修改或清空草稿，结果不会覆盖输入，状态行提示「草稿已变化，未覆盖改写结果」。

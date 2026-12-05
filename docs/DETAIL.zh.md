@@ -44,7 +44,7 @@
 
 ## 已知限制
 
-- 会话上下文通过 `session.snapshotEvents()` 读取，DSH 已把该 API 标记为“新代码不应使用”。在 0.2.2-rc.5 上工作正常；未来版本若移除，需要迁移到 `ctx.sessionProjections`。
+- 会话上下文通过 `session.snapshotEvents()` 读取，DSH 已把该 API 标记为“新代码不应使用”。在 0.2.1-rc.4 与 0.2.2-rc.5 上工作正常；未来版本若移除，需要迁移到 `ctx.sessionProjections`。
 - 单 owner principal：Host 内没有按会话的访问控制。
 - 上下文只读文本块，不读图片、工具调用参数与思考内容；`/goal`、`/compact` 等命令态事件不注入。
 - 还原只在输入框仍是改写结果时可用，离开该状态或刷新/切换会话后消失。
@@ -58,7 +58,7 @@
 
 ### 目标机器要求
 
-- DSH **>= 0.2.2-rc.5**（清单里的 `engines.dsh` 会在安装时校验；本版本用到的宿主接口见下节）。
+- DSH **>= 0.2.1-rc.4**（清单里的 `engines.dsh`；已在 0.2.1-rc.4 与 0.2.2-rc.5 实测）。更低版本需精确版本豁免。
 - 该机器自己的模型配置：插件不携带密钥，改写走目标机器自己的 `ctx.llm` 路由。
 
 ### 打包与安装
@@ -105,9 +105,9 @@ dsh plugin --profile web add /path/dsh-prompt-optimize-1.0.0.tgz
 
 | 宿主接口 | 用途 | 版本要求 |
 |---|---|---|
-| `ctx.connection.fetch.register({ path, methods, requestBody, fetch })` | 两个路由挂在 `/api` 认证闸门内 | 需 Connection 的 exact Fetch 路由注册表（0.2.2-rc.5 具备） |
+| `ctx.connection.fetch.register({ path, methods, requestBody, fetch })` | 两个路由挂在 `/api` 认证闸门内 | 需 Connection 的 exact Fetch 路由注册表（0.2.1-rc.4 与 0.2.2-rc.5 均具备） |
 | `ctx.llm.prepareCall(...)` + `.stream({ ..., system, messages })` | 单轮改写调用 | 需 `GenerateOptions.system` 与流式 chunk 契约 |
-| `ctx.sessions.get(id)`、`session.requestHeader()`、`session.snapshotEvents()` | 路由继承与会话上下文 | 0.2.2-rc.5 具备 |
+| `ctx.sessions.get(id)`、`session.requestHeader()`、`session.snapshotEvents()` | 路由继承与会话上下文 | 0.2.1-rc.4 与 0.2.2-rc.5 均具备 |
 | `ctx.get('agentDefaultModel')?.currentSelection()` | 新会话的兜底路由（可选服务） | 无该服务时只是少了兜底 |
 | `conversation.input.right` slot（session 作用域、列表）+ 标准 props `useInput` / `inputActions` / `sessionId` | 按钮挂载与草稿读写 | 需该 slot 与标准 props |
 | `ctx.locale.register(ns, { zh, en })` | 界面文案 | — |

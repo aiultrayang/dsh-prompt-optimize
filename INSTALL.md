@@ -3,7 +3,7 @@
 这是一个**纯文件插件**：没有编译步骤、没有安装脚本、没有原生依赖，不需要 `pnpm install` 之外的任何准备。
 把整个目录（或 `npm pack` 产出的 tgz）拷到目标机器即可。
 
-- 目标机器要求：DSH **>= 0.2.2-rc.5**（`package.json` 声明 `engines.dsh`；从 registry 安装时由插件管理器校验），Node 18+（自检脚本用）。
+- 目标机器要求：DSH **>= 0.2.1-rc.4**（`package.json` 声明 `engines.dsh`；已在 0.2.1-rc.4 与 0.2.2-rc.5 实测）。更低的版本需要精确版本豁免：`dsh plugin --profile <profile> allow-version dsh-prompt-optimize@1.0.1 --dsh-version <你的版本> --accept-risk`。自检脚本需要 Node 18+。
 - 目标机器**不需要**本仓库、本机的任何路径或环境变量。
 - 许可：MIT（见 `LICENSE`）。
 - 模型调用复用目标机器自己的 `ctx.llm` 路由：默认继承当前会话的路由，或目标 profile 的默认模型（`agentDefaultModel`）。
@@ -135,7 +135,7 @@ error: profile "desktop" is managed exclusively by the Electron application
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| 插件页显示版本要求不满足 | 目标 DSH 低于 `0.2.2-rc.5` | 升级 DSH；本插件依赖 `ctx.connection.fetch` 与 `conversation.input.right` |
+| 插件页显示版本要求不满足 | 目标 DSH 低于 `0.2.1-rc.4` | 升级 DSH；或精确豁免：`dsh plugin --profile <profile> allow-version dsh-prompt-optimize@1.0.1 --dsh-version <你的版本> --accept-risk` |
 | 装好了但按钮不出现 | 未加入 `dsh.profile.bundles`，或页面未刷新 | 检查 profile 的 `package.json`；刷新页面/重启桌面端窗口 |
 | 按钮出现，点完提示「没有可用的模型路由」 | 目标机器没有可用模型或会话无路由 | 在 DSH 里配置模型/默认模型，或给插件行配置 `provider` + `model` |
 | 提示「优化超时」 | 模型慢或端点不通 | 调大插件行 `timeoutMs`，或检查模型服务 |

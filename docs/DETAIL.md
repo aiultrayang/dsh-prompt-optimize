@@ -43,7 +43,7 @@ The routes sit behind DSH's browser-authentication fence: no session cookie mean
 
 ## Known limits
 
-- Session context is read through `session.snapshotEvents()`, which DSH marks deprecated for new calls. It works on 0.2.2-rc.5; a future release may remove it, at which point the read migrates to `ctx.sessionProjections`.
+- Session context is read through `session.snapshotEvents()`, which DSH marks deprecated for new calls. It works on 0.2.1-rc.4 and 0.2.2-rc.5; a future release may remove it, at which point the read migrates to `ctx.sessionProjections`.
 - The narrow hosting boundary above: one owner principal per Host, no per-session access control.
 - Context reads text blocks only: no images, no tool-call arguments, no reasoning text.
 - The rewrite is applied only while the composer still holds the text that was sent; editing or clearing it during the call keeps your text and reports "draft changed, rewrite not applied".

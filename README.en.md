@@ -6,9 +6,9 @@ Composer prompt optimizer for **DeepSeek Harness (DSH)**: one button in the comp
 
 - No build step, no install scripts, no native dependencies, no local paths: copy the directory (or the `npm pack` tarball) to any machine with DSH.
 - Works on **DSH Web** and **DSH Desktop** from the same files — the extension points it uses are carrier-neutral.
-- Requires DSH **>= 0.2.2-rc.5** (`engines.dsh`; the plugin manager checks it for registry installs, and the CLI refuses the `desktop` profile outright).
+- Requires DSH **>= 0.2.1-rc.4** (`engines.dsh`; verified on 0.2.1-rc.4 and 0.2.2-rc.5). On an older build, grant the exact-version exemption: `dsh plugin --profile web allow-version dsh-prompt-optimize@1.0.1 --dsh-version <yours> --accept-risk`.
 
-Install from GitHub in one command (DSH `>= 0.2.2-rc.5`, `git` and network required):
+Install from GitHub in one command (DSH `>= 0.2.1-rc.4`, `git` and network required):
 
 ```bash
 dsh plugin --profile web add github:aiultrayang/dsh-prompt-optimize
@@ -45,7 +45,7 @@ Everything the plugin touches is a public DSH surface; it imports no `@deepseek-
 | `ctx.locale.register(ns, { zh, en })` | UI strings (falls back to English for other locales) |
 | Raw `fetch('/api/dsh-prompt-optimize/…')` | Same-origin call on Web; the Desktop shell forwards the same `/api` path over its IPC fetch bridge |
 
-Version notes: the plugin needs the Connection exact-Fetch registry, the `conversation.input.right` slot with `useInput`/`inputActions` standard props, and `GenerateOptions.system`. All three exist in **0.2.2-rc.5**, the version this build was verified against; `engines.dsh` tells a registry installer which hosts this build targets.
+Version notes: the plugin needs the Connection exact-Fetch registry, the `conversation.input.right` slot with `useInput`/`inputActions` standard props, and `GenerateOptions.system`. All three exist in **0.2.1-rc.4 and 0.2.2-rc.5**, both exercised by this build; `engines.dsh` tells a registry installer which hosts this build targets.
 
 ## Web vs Desktop
 
