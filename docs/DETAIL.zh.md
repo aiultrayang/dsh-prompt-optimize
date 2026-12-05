@@ -122,4 +122,4 @@ dsh plugin --profile web add /path/dsh-prompt-optimize-1.0.0.tgz
 | profile 目录 | `~/.dsh/profiles/web` | `~/.dsh/profiles/desktop`（Windows 为 `%USERPROFILE%\.dsh\profiles\desktop`） |
 | 请求链路 | HTTP `/api` + 浏览器会话 Cookie | 桌面 shell 的 IPC fetch 桥，转同一个 `/api` 路径并持有认证 |
 | 生效 | 刷新页面 | 重启窗口/应用 |
-| 本机验证状态 | 已端到端验证 | 本环境无桌面端安装，未验证（按 `INSTALL.md` 清单核对） |
+| 验证状态 | 已端到端验证 | 维护者已在真实桌面端实测可用；自动化测试不含 Electron |

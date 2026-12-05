@@ -57,7 +57,7 @@ Same files, same slot, same routes — no per-surface code path. Differences are
 | Install | Plugins → Add plugin, or `dsh plugin --profile web add <spec>` (also registers the bundle) | Desktop app only: Plugins → Add plugin; the CLI refuses the `desktop` profile |
 | Request path | HTTP `/api` with the browser session cookie | Desktop shell's IPC fetch bridge for the same `/api` path |
 | Take effect | Refresh the page (Host code changes need a restart) | Restart the window / app |
-| Verified here | ✅ end to end | ⚠️ not verifiable in this environment (no Desktop install); covered by the checklist in `INSTALL.md` |
+| Verified | ✅ end to end on Web (maintainer) | ✅ working on a real Desktop install (maintainer-reported); the automated suites here still cannot run Electron |
 
 ## Configuration
 
@@ -82,7 +82,7 @@ Both routes live behind DSH's browser-authentication fence: no session cookie �
 - Context is text-only: no images, tool-call arguments, or reasoning text.
 - A rewrite is applied only while the composer still holds the text that was sent. Editing or clearing the draft during the call keeps your text and reports "draft changed, rewrite not applied".
 - The rewrite is a one-off call outside the session log, so it is not retained; send it from the composer to keep it.
-- DSH Desktop is not exercised in this repository's verification; the code path is the same, and `INSTALL.md` lists what to check.
+- DSH Desktop is verified on a real desktop install by the maintainer; the automated suites in this repository cannot run Electron, so desktop coverage stays manual. `INSTALL.md` lists the checks.
 - Visual rendering (icon weight, 28 px hit area, dark theme, status truncation, tooltip clipping, live-region announcements) is not covered by the automated suites; the client suite verifies the component tree and behavior only. Check it in a browser after installing.
 - The restore offer is retired by comparing the composer text with the rewrite, ignoring line-ending and trailing-whitespace normalization. A host that reflows content in other ways would keep the offer longer than intended.
 

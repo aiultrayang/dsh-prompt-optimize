@@ -57,7 +57,7 @@ dsh plugin --profile web add github:aiultrayang/dsh-prompt-optimize
 | 安装 | 插件 → 添加插件，或 `dsh plugin --profile web add <spec>`（会自动登记 bundle） | 仅桌面应用内：插件 → 添加插件；CLI 拒装 `desktop` profile |
 | 请求链路 | HTTP `/api` + 浏览器会话 Cookie | 桌面 shell 的 IPC fetch 桥，转同一 `/api` 路径 |
 | 生效 | 刷新页面（改 Host 代码需重启） | 重启窗口/应用 |
-| 本仓库验证 | ✅ 端到端 | ⚠️ 本环境无法验证（无桌面安装），按 `INSTALL.md` 清单核对 |
+| 验证状态 | ✅ 端到端（Web，维护者实测） | ✅ 维护者在自己的桌面端实测可用；本仓库的自动化测试仍不含 Electron |
 
 ## 配置
 

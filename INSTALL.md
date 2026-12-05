@@ -83,6 +83,8 @@ dsh plugin --profile web add /path/to/dsh-prompt-optimize-1.0.0.tgz
 
 ## 3. 桌面端（DSH Desktop）安装
 
+> 状态：维护者已在自己的桌面端实测可用（2026-12）。本仓库的自动化测试不含 Electron，下面的步骤用于在其他桌面端复现。
+
 桌面端是 Electron 应用，插件机制与网页端**完全相同**（同一套 bundle、同一个 `conversation.input.right` slot、同一组 `/api` 路由），差异只在安装位置与刷新方式。
 
 桌面端的 `desktop` profile 由 Electron 应用独占管理，**命令行安装会被拒绝**：
